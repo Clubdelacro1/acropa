@@ -7,7 +7,7 @@
     es: {
       "nav.gathering": "El encuentro", "nav.day": "Un día", "nav.venue": "El lugar", "nav.tickets": "Entradas", "nav.faq": "Preguntas", "nav.cta": "Inscribirme",
       "hero.eyebrow": "2ª edición · Peloponeso, Grecia", "hero.sub": "donde el festival se encuentra con el retiro",
-      "ven.route": "Cómo llegar", "eb.pre": "El Early Bird de €220 termina en", "eb.days": "días", "wa.t": "¿Dudas? Escribinos por WhatsApp", "nav.gallery": "Galería", "st.n": "2ª", "st.ed": "edición",
+      "ven.route": "Cómo llegar", "ven.clip": "A 12′ de esta playa", "sea.eyebrow": "Todos los días · Mar Jónico", "sea.title": "Bajá un cambio.<br><span class=\"it\">Respirá.</span> Opa.", "eb.pre": "El Early Bird de €220 termina en", "eb.days": "días", "wa.t": "¿Dudas? Escribinos por WhatsApp", "nav.gallery": "Galería", "st.n": "2ª", "st.ed": "edición",
       "gal.eyebrow": "AcrOpa 2026 · 1ª edición", "gal.title": "Así se<br><span class=\"it grad\">siente</span>",
       "hero.when": "Cuándo", "hero.dates": "6 – 11 de agosto 2027", "hero.where": "Dónde", "hero.place": "Un olivar junto al mar",
       "hero.spots": "Lugares", "hero.limited": "Muy limitados", "hero.cta": "Reservá tu lugar", "hero.cta2": "Mirá la 1ª edición",
@@ -80,7 +80,7 @@
     el: {
       "nav.gathering": "Η συνάντηση", "nav.day": "Μια μέρα", "nav.venue": "Ο χώρος", "nav.tickets": "Εισιτήρια", "nav.faq": "Ερωτήσεις", "nav.cta": "Εγγραφή",
       "hero.eyebrow": "2η διοργάνωση · Πελοπόννησος", "hero.sub": "εκεί που το φεστιβάλ συναντά το retreat",
-      "ven.route": "Πώς θα έρθεις", "eb.pre": "Το Early Bird των 220€ λήγει σε", "eb.days": "μέρες", "wa.t": "Απορίες; Γράψε μας στο WhatsApp", "nav.gallery": "Γκαλερί", "st.n": "2η", "st.ed": "διοργάνωση",
+      "ven.route": "Πώς θα έρθεις", "ven.clip": "12′ από αυτή την παραλία", "sea.eyebrow": "Κάθε μέρα · Ιόνιο Πέλαγος", "sea.title": "Χαλάρωσε.<br><span class=\"it\">Ανάσανε.</span> Ώπα.", "eb.pre": "Το Early Bird των 220€ λήγει σε", "eb.days": "μέρες", "wa.t": "Απορίες; Γράψε μας στο WhatsApp", "nav.gallery": "Γκαλερί", "st.n": "2η", "st.ed": "διοργάνωση",
       "gal.eyebrow": "AcrOpa 2026 · 1η διοργάνωση", "gal.title": "Έτσι<br>το <span class=\"it grad\">νιώθεις</span>",
       "hero.when": "Πότε", "hero.dates": "6 – 11 Αυγούστου 2027", "hero.where": "Πού", "hero.place": "Ένας ελαιώνας δίπλα στη θάλασσα",
       "hero.spots": "Θέσεις", "hero.limited": "Πολύ περιορισμένες", "hero.cta": "Κράτησε τη θέση σου", "hero.cta2": "Δες την 1η διοργάνωση",
@@ -391,4 +391,26 @@
   });
 
   toggles();
+})();
+
+/* Videos: load and play only when on screen; respect reduced motion */
+(function(){
+  var vids = document.querySelectorAll("video");
+  if (!vids.length) return;
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) { vids.forEach(function(v){ v.removeAttribute("autoplay"); v.pause(); }); return; }
+  if (!("IntersectionObserver" in window)) {
+    vids.forEach(function(v){ if (v.dataset.src) { v.src = v.dataset.src; } v.play && v.play().catch(function(){}); });
+    return;
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (v.dataset.src && !v.getAttribute("src")) { v.src = v.dataset.src; }
+        var p = v.play(); if (p) p.catch(function(){});
+      } else { v.pause(); }
+    });
+  }, {rootMargin: "200px 0px"});
+  vids.forEach(function(v){ io.observe(v); });
 })();

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <div class="arch"><img src="img/hero-acro-sunset.jpg" alt="Acroyoga at sunset on the beach, AcrOpa 2026" fetchpriority="high"></div>
+      <div class="arch"><video src="video/hero-heart.mp4" poster="img/heart-beach.jpg" autoplay muted loop playsinline aria-label="Acro heart pyramid at sunset on the beach, AcrOpa 2026"></video></div>
       <div class="art-tag">37.89° N · 21.30° E</div>
     </div>
   </div>
@@ -102,7 +102,7 @@
         <ul><li data-t="hv.r.1">Practice in the shade of the olive trees</li><li data-t="hv.r.2">Beach trips &amp; a natural mud spa nearby</li><li data-t="hv.r.3">Local food, shared every day</li></ul>
       </article>
       <article class="half festival reveal">
-        <div class="bg" style="background-image:url(img/party-dance.jpg);background-position:50% 30%"></div>
+        <div class="bg" style="background-image:url(video/greek-dance.jpg)"><video class="lazyv" data-src="video/greek-dance.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c4 7 10 11 10 20a10 10 0 0 1-20 0c0-5 3-8 5-11 1 4 3 6 5 6 0-6-2-10 0-15z"/><path d="M10 42h28M14 38l20 4M34 38l-20 4"/></svg>
         <h3 data-t="hv.f.t">Festival</h3>
         <p data-t="hv.f.p">Top-tier acro for every level: partner acrobatics, acroyoga, handstands and smooth flows — and jams while the sun goes down.</p>
@@ -130,7 +130,10 @@
 
 <section class="venue" id="venue">
   <div class="wrap">
-    <div class="map reveal"><img src="img/olive-grove.jpg" alt="The olive grove in Stafidokampos" loading="lazy"></div>
+    <div class="venue-media reveal">
+      <div class="map"><img src="img/olive-grove.jpg" alt="The olive grove in Stafidokampos" loading="lazy"></div>
+      <figure class="clip"><video class="lazyv" data-src="video/beach.mp4" poster="video/beach.jpg" muted loop playsinline preload="none" aria-label="The beach near the venue"></video><figcaption data-t="ven.clip">12′ to this beach</figcaption></figure>
+    </div>
     <div>
       <p class="eyebrow reveal" data-t="ven.eyebrow">The place</p>
       <h2 class="reveal" data-t="ven.title" data-html>Under the<br><span class="it grad">olive trees</span></h2>
@@ -151,6 +154,14 @@
   </div>
 </section>
 
+<section class="seaband" aria-label="The Ionian Sea">
+  <video class="lazyv" data-src="video/sea.mp4" poster="video/sea.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="seaband-txt reveal">
+    <p class="eyebrow" data-t="sea.eyebrow">Every day · Ionian Sea</p>
+    <h2 data-t="sea.title" data-html>Slow down.<br><span class="it">Breathe.</span> Opa.</h2>
+  </div>
+</section>
+
 <section id="gallery">
   <div class="wrap">
     <div class="gal-head">
@@ -162,7 +173,7 @@
     </div>
     <div class="gallery">
       <figure class="g1 reveal"><img src="img/sunset-rays.jpg" alt="Sunset over the Ionian Sea" loading="lazy"></figure>
-      <figure class="g2 reveal"><img src="img/community-group.jpg" alt="The AcrOpa group under the trees" loading="lazy"></figure>
+      <figure class="g2 reveal"><img src="img/beach-selfie.jpg" alt="The AcrOpa family on the beach" loading="lazy"></figure>
       <figure class="g3 reveal"><img src="img/candle-circle.jpg" alt="Candle circle on the beach at night" loading="lazy"></figure>
       <figure class="g4 reveal"><img src="img/mud-pyramid.jpg" alt="Acro pyramid covered in mud" loading="lazy"></figure>
       <figure class="g5 reveal"><img src="img/fabrics-sky.jpg" alt="Pink fabrics against the sky" loading="lazy"></figure>
@@ -171,6 +182,10 @@
       <figure class="g8 reveal"><img src="img/shadow-show.jpg" alt="Shadow acro show at night" loading="lazy"></figure>
       <figure class="g9 reveal"><img src="img/circle-tree.jpg" alt="Sharing circle under a big tree" loading="lazy"></figure>
       <figure class="g10 reveal"><img src="img/standing-olives.jpg" alt="Standing acro among the olive trees" loading="lazy"></figure>
+      <figure class="g11 reveal"><img src="img/stone-arch.jpg" alt="Stone steps and arch down to the sea" loading="lazy"></figure>
+      <figure class="g12 reveal"><img src="img/group-trees.jpg" alt="The AcrOpa crew under the eucalyptus trees" loading="lazy"></figure>
+      <figure class="g13 reveal"><img src="img/sun-sea.jpg" alt="The sun touching the Ionian Sea" loading="lazy"></figure>
+      <figure class="g14 reveal"><img src="img/dusk-beach.jpg" alt="Swimming at dusk on the beach" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -254,6 +269,6 @@
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

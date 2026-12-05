@@ -336,3 +336,28 @@ body{background:var(--sky,var(--cream));transition:background-color .2s linear}
   .lflag{width:20px;height:14px}
   .langs button.on .lflag{box-shadow:0 0 0 2px var(--terra)}
 }
+
+/* ===== Videos ===== */
+.arch video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;background:var(--sand)}
+.half .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.venue-media{position:relative}
+.clip{position:absolute;right:-22px;bottom:-30px;width:40%;aspect-ratio:9/14;border-radius:999px 999px 18px 18px;overflow:hidden;border:6px solid var(--cream);box-shadow:0 24px 50px -20px rgba(58,33,48,.6);background:var(--sand)}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 10px;text-align:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(transparent,rgba(42,24,36,.75))}
+@media (max-width:980px){.clip{right:10px;bottom:-24px;width:36%}}
+@media (max-width:640px){.clip{width:40%;right:8px;bottom:-20px;border-width:4px}.venue-media{margin-bottom:20px}}
+
+/* ===== Gallery: 4 more photos ===== */
+.g11{grid-area:6/1/8/2}.g12{grid-area:6/2/8/3}.g13{grid-area:6/3/8/4}.g14{grid-area:6/4/8/5}
+.g13 img{object-position:50% 45%}
+@media (max-width:980px){.g11,.g12,.g13,.g14{grid-row:span 2}}
+.sunset-bg{background:linear-gradient(180deg,var(--dusk) 0%,rgba(42,24,36,.86) 45%,rgba(42,24,36,.5) 100%),url(img/rays-rocks.jpg) center 70%/cover no-repeat}
+
+/* ===== Sea band ===== */
+.seaband{position:relative;height:clamp(340px,62vh,600px);overflow:hidden;display:grid;place-items:center;text-align:center;padding:0;isolation:isolate}
+.seaband video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:#9fb3bd}
+.seaband::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(42,24,36,.15),rgba(42,24,36,.45) 60%,rgba(42,24,36,.6))}
+.seaband-txt{color:#FBF3E8;padding:0 24px}
+.seaband .eyebrow{color:var(--gold)}
+.seaband h2{color:#FBF3E8;font-size:clamp(2.4rem,6vw,5rem);line-height:1.02;text-shadow:0 2px 30px rgba(42,24,36,.35)}
+.seaband h2 .it{color:var(--gold)}
