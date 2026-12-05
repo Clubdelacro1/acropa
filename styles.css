@@ -434,3 +434,14 @@ body{background:var(--sky,var(--cream));transition:background-color .2s linear}
   .pan.p-sun video{object-position:50% 30%}
   .hero.cine::before{background:linear-gradient(180deg,rgba(42,24,36,.35) 0%,rgba(42,24,36,0) 14%,rgba(42,24,36,0) 42%,rgba(42,24,36,.7) 62%,rgba(42,24,36,.95) 100%)}
 }
+
+/* ===== Logo (from the team's artwork) ===== */
+.logo .lw{height:30px;width:auto;display:block}
+.logo .lw-light{display:none}
+#nav:not(.solid) .lw-ink,#nav.solid.night .lw-ink{display:none}
+#nav:not(.solid) .lw-light,#nav.solid.night .lw-light{display:block}
+.manifesto .wrap{position:relative}
+.man-logo{position:absolute;right:0;top:-30px;width:min(32vw,380px);height:auto;pointer-events:none}
+footer h3 .foot-logo{width:clamp(220px,38vw,480px);height:auto;display:block}
+@media (max-width:1100px){.man-logo{position:static;display:block;width:min(70vw,280px);margin:0 auto 40px}}
+@media (max-width:640px){.logo .lw{height:24px}}
