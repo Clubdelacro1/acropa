@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -42,19 +42,25 @@
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
+<header class="hero cine" id="top">
+  <div class="cine-bg" aria-hidden="true">
+    <div class="pan p-day"><video class="lazyv" data-src="video/hero-day.mp4" poster="video/hero-day.jpg" muted loop playsinline preload="none"></video><span class="pan-tag" data-t="cine.day">Day · acro by the sea</span></div>
+    <div class="pan p-sun"><video src="video/hero-heart.mp4" poster="img/heart-beach.jpg" autoplay muted loop playsinline></video><span class="pan-tag" data-t="cine.sun">Sunset · jams</span></div>
+    <div class="pan p-night"><video class="lazyv" data-src="video/hero-night.mp4" poster="video/hero-night.jpg" muted loop playsinline preload="none"></video><span class="pan-tag" data-t="cine.night">Night · opa!</span></div>
+  </div>
+  <div class="wrap cine-in">
+    <div class="cine-main">
       <p class="eyebrow" data-t="hero.eyebrow">2nd edition · Peloponnese, Greece</p>
-      <h1>AcrOpa<span class="it grad" data-t="hero.sub">where festival meets retreat</span></h1>
-      <div class="facts">
-        <div><small data-t="hero.when">When</small><b data-t="hero.dates">6 – 11 August 2027</b></div>
-        <div><small data-t="hero.where">Where</small><b data-t="hero.place">An olive grove by the sea</b></div>
-        <div><small data-t="hero.spots">Places</small><b data-t="hero.limited">Very limited</b></div>
-      </div>
+      <h1>AcrOpa<span class="it" data-t="hero.sub">where festival meets retreat</span></h1>
       <div class="actions">
         <a href="inscripcion.html" class="btn fill"><span data-t="hero.cta">Save your spot</span><span class="arr">→</span></a>
         <a href="#gallery" class="btn line" data-t="hero.cta2">See the 1st edition</a>
+      </div>
+    </div>
+    <div class="cine-side">
+      <div class="facts">
+        <div><small data-t="hero.when">When</small><b data-t="hero.dates">6 – 11 August 2027</b></div>
+        <div><small data-t="hero.where">Where</small><b data-t="hero.place">An olive grove by the sea</b></div>
       </div>
       <div class="cd" aria-label="Countdown">
         <div><b id="cd-d">–</b><small data-t="cd.d">days</small></div>
@@ -62,11 +68,8 @@
         <div><b id="cd-m">–</b><small data-t="cd.m">min</small></div>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="arch"><video src="video/hero-heart.mp4" poster="img/heart-beach.jpg" autoplay muted loop playsinline aria-label="Acro heart pyramid at sunset on the beach, AcrOpa 2026"></video></div>
-      <div class="art-tag">37.89° N · 21.30° E</div>
-    </div>
   </div>
+  <button class="vid-toggle" id="vid-toggle" type="button" aria-pressed="false"><span class="vt-ico" aria-hidden="true"></span><span class="vt-txt">Pause videos</span></button>
 </header>
 
 <div class="meander" aria-hidden="true"></div>
@@ -154,6 +157,26 @@
   </div>
 </section>
 
+<section class="coast" id="coast">
+  <div class="wrap">
+    <div class="coast-head">
+      <div>
+        <p class="eyebrow reveal" data-t="co.eyebrow">Beaches &amp; sunsets</p>
+        <h2 class="reveal" data-t="co.title" data-html>Every day ends<br>by the <span class="it grad">sea</span></h2>
+      </div>
+      <p class="lead reveal" data-t="co.lead">Sandy beaches for long jams, rocky coves with crystal water, hidden stone paths — and a different sunset every evening over the Ionian.</p>
+    </div>
+  </div>
+  <div class="coast-track" tabindex="0" aria-label="Beaches and sunsets">
+    <figure class="cc"><img src="img/sun-sea.jpg" alt="The sun touching the Ionian Sea" loading="lazy"><figcaption><b data-t="co.sun">Sunset</b><span data-t="co.c1">The sun sinks into the Ionian</span></figcaption></figure>
+    <figure class="cc"><img src="img/beach-walk.jpg" alt="Walking along a long sandy beach" loading="lazy"><figcaption><b data-t="co.beach">Beach</b><span data-t="co.c2">Long sandy beaches, 12′ away</span></figcaption></figure>
+    <figure class="cc"><img src="img/rays-rocks.jpg" alt="Sun rays over the rocky coast" loading="lazy"><figcaption><b data-t="co.sun">Sunset</b><span data-t="co.c3">Golden rays over the rocks</span></figcaption></figure>
+    <figure class="cc"><img src="img/stone-arch.jpg" alt="Stone steps and arch down to the sea" loading="lazy"><figcaption><b data-t="co.cove">Cove</b><span data-t="co.c4">Stone paths to hidden coves</span></figcaption></figure>
+    <figure class="cc"><img src="img/sunset-sea.jpg" alt="Sunset over the sea" loading="lazy"><figcaption><b data-t="co.sun">Sunset</b><span data-t="co.c5">A new sky every evening</span></figcaption></figure>
+    <figure class="cc"><img src="img/dusk-beach.jpg" alt="Swimming at dusk on the beach" loading="lazy"><figcaption><b data-t="co.dusk">Dusk</b><span data-t="co.c6">Last swim of the day</span></figcaption></figure>
+  </div>
+</section>
+
 <section class="seaband" aria-label="The Ionian Sea">
   <video class="lazyv" data-src="video/sea.mp4" poster="video/sea.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="seaband-txt reveal">
@@ -180,12 +203,8 @@
       <figure class="g6 reveal"><img src="img/acro-sunset-2.jpg" alt="Standing acro at sunset" loading="lazy"></figure>
       <figure class="g7 reveal"><img src="img/beach-picnic.jpg" alt="Picnic on the beach" loading="lazy"></figure>
       <figure class="g8 reveal"><img src="img/shadow-show.jpg" alt="Shadow acro show at night" loading="lazy"></figure>
-      <figure class="g9 reveal"><img src="img/circle-tree.jpg" alt="Sharing circle under a big tree" loading="lazy"></figure>
+      <figure class="g9 reveal"><img src="img/group-trees.jpg" alt="The AcrOpa crew under the eucalyptus trees" loading="lazy"></figure>
       <figure class="g10 reveal"><img src="img/standing-olives.jpg" alt="Standing acro among the olive trees" loading="lazy"></figure>
-      <figure class="g11 reveal"><img src="img/stone-arch.jpg" alt="Stone steps and arch down to the sea" loading="lazy"></figure>
-      <figure class="g12 reveal"><img src="img/group-trees.jpg" alt="The AcrOpa crew under the eucalyptus trees" loading="lazy"></figure>
-      <figure class="g13 reveal"><img src="img/sun-sea.jpg" alt="The sun touching the Ionian Sea" loading="lazy"></figure>
-      <figure class="g14 reveal"><img src="img/dusk-beach.jpg" alt="Swimming at dusk on the beach" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -205,7 +224,6 @@
     </div>
     <a href="inscripcion.html" class="btn fill light reveal"><span data-t="tk.cta">Register now</span><span class="arr">→</span></a>
     <p class="deposit reveal" data-t="tk.dep">Free cancellation until 30 June. Plans changed after that? No worries — you can resell your ticket, so your deposit isn't lost.</p>
-    <div><span class="spots"><i></i><span data-t="tk.spots">Very limited places</span></span></div>
   </div>
 </section>
 
@@ -269,6 +287,6 @@
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

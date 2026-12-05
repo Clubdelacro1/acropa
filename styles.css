@@ -368,3 +368,69 @@ body{background:var(--sky,var(--cream));transition:background-color .2s linear}
 .festival .bg::after{background:linear-gradient(180deg,rgba(42,24,36,0) 0%,rgba(42,24,36,.1) 30%,rgba(42,24,36,.88) 56%,rgba(42,24,36,.97) 70%)}
 @media (max-width:980px){.half{min-height:640px}}
 .half .bg video{object-position:50% 72%}
+
+/* ===== Beaches & sunsets ===== */
+.coast{padding-bottom:clamp(60px,8vw,110px)}
+.coast-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:end;margin-bottom:clamp(26px,3vw,40px)}
+.coast-track{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,23vw,320px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(24px,calc((100vw - 1180px)/2)) 18px;scrollbar-width:thin;scrollbar-color:var(--ochre) transparent}
+.cc{position:relative;aspect-ratio:3/4.4;border-radius:999px 999px 18px 18px;overflow:hidden;scroll-snap-align:center;background:var(--sand);box-shadow:0 24px 50px -28px rgba(58,33,48,.55)}
+.cc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cc:hover img{transform:scale(1.05)}
+.cc figcaption{position:absolute;left:0;right:0;bottom:0;padding:50px 18px 18px;color:#FBF3E8;background:linear-gradient(transparent,rgba(42,24,36,.78));display:flex;flex-direction:column;gap:4px}
+.cc figcaption b{font-weight:500;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.cc figcaption span{font-family:"Noto Serif Display",serif;font-size:1.15rem;line-height:1.2}
+@media (max-width:980px){.coast-head{grid-template-columns:1fr}.coast-track{grid-auto-columns:68vw}}
+
+/* ===== Cinematic hero: day · sunset · night ===== */
+.hero.cine{position:relative;min-height:100vh;min-height:100svh;padding:0;display:flex;align-items:flex-end;background:var(--dusk);color:#FBF3E8;overflow:hidden;isolation:isolate}
+.cine-bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:4px;z-index:-2;background:var(--dusk)}
+.pan{position:relative;overflow:hidden}
+.pan video{width:100%;height:100%;object-fit:cover;display:block;animation:breathe 18s ease-in-out infinite alternate}
+.p-day video{object-position:50% 70%}
+.p-night video{object-position:50% 60%}
+.pan-tag{position:absolute;top:96px;left:50%;transform:translateX(-50%);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(251,243,232,.85);white-space:nowrap;padding:7px 14px;border:1px solid rgba(251,243,232,.3);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(42,24,36,.18)}
+.hero.cine::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(42,24,36,.45) 0%,rgba(42,24,36,0) 22%,rgba(42,24,36,0) 40%,rgba(42,24,36,.55) 66%,rgba(42,24,36,.92) 100%),linear-gradient(90deg,rgba(217,137,63,.16),rgba(181,80,42,.08) 50%,rgba(42,24,36,.25))}
+.cine-in{width:100%;display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(24px,5vw,80px);align-items:end;padding-top:140px;padding-bottom:clamp(40px,7vh,80px)}
+.hero.cine .eyebrow{color:var(--gold)}
+.hero.cine h1{color:#FBF3E8;font-size:clamp(4.4rem,12vw,10.5rem);margin-bottom:28px;text-shadow:0 4px 40px rgba(42,24,36,.35)}
+.hero.cine h1 .it{color:var(--gold);display:block;font-size:.3em;margin-top:14px;line-height:1.15;letter-spacing:0}
+.hero.cine .btn.line{border-color:rgba(251,243,232,.5);color:#FBF3E8}
+.hero.cine .btn.line:hover{background:rgba(251,243,232,.12)}
+.hero.cine .facts{border-color:rgba(251,243,232,.25);flex-direction:column;gap:14px;margin-bottom:24px}
+.hero.cine .facts small,.hero.cine .cd small{color:rgba(251,243,232,.7)}
+.hero.cine .cd b{color:#FBF3E8}
+.vid-toggle{position:absolute;right:clamp(16px,3vw,40px);top:96px;z-index:2;display:inline-flex;align-items:center;gap:8px;font:500 .66rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#FBF3E8;background:rgba(42,24,36,.35);border:1px solid rgba(251,243,232,.3);border-radius:999px;padding:8px 13px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vt-ico{width:9px;height:10px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.vid-toggle.off .vt-ico{border:0;width:0;height:0;border-left:9px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vid-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* nav light while over the video */
+#nav:not(.solid){color:#FBF3E8}
+#nav:not(.solid) .langs button{color:rgba(251,243,232,.7)}
+#nav:not(.solid) .langs button.on{color:#FBF3E8}
+#nav:not(.solid) .logo-sun::after{background:var(--dusk);box-shadow:0 -4px 0 -2px rgba(251,243,232,.7)}
+@media (max-width:980px){
+  .cine-bg{grid-template-columns:1fr}
+  .p-day,.p-night{display:none}
+  .pan-tag{display:none}
+  .cine-in{grid-template-columns:1fr;gap:18px;padding-top:110px}
+  .hero.cine .facts{flex-direction:row;flex-wrap:wrap;gap:22px;padding:16px 0;margin-bottom:16px}
+  .hero.cine h1{margin-bottom:22px}
+  .vid-toggle{top:auto;bottom:16px;right:16px;font-size:0;gap:0;padding:9px 10px}
+}
+@media (max-width:640px){.hero.cine .actions{flex-direction:column;align-items:stretch}.hero.cine .actions .btn{justify-content:center}.vid-toggle{bottom:auto;top:78px}}
+.vid-toggle{width:36px;height:36px;padding:0;justify-content:center;gap:0}
+.vid-toggle .vt-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:980px){.vid-toggle{width:34px;height:34px;padding:0}}
+@media (max-width:640px){
+  .cine-in{padding-top:0;padding-bottom:28px;gap:10px}
+  .hero.cine h1{font-size:3.6rem;margin-bottom:16px}
+  .hero.cine h1 .it{font-size:.32em;margin-top:8px}
+  .hero.cine .eyebrow{margin-bottom:10px;font-size:.66rem}
+  .hero.cine .actions{flex-direction:row;align-items:center;margin-bottom:6px;gap:8px}
+  .hero.cine .actions .btn{padding:13px 18px;font-size:.8rem}
+  .hero.cine .facts{gap:18px;padding:12px 0;margin-bottom:0;border-bottom:0}
+  .hero.cine .facts b{font-size:.95rem}
+  .hero.cine .cd{display:none}
+  .pan.p-sun video{object-position:50% 30%}
+  .hero.cine::before{background:linear-gradient(180deg,rgba(42,24,36,.35) 0%,rgba(42,24,36,0) 14%,rgba(42,24,36,0) 42%,rgba(42,24,36,.7) 62%,rgba(42,24,36,.95) 100%)}
+}

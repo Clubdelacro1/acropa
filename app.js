@@ -7,7 +7,7 @@
     es: {
       "nav.gathering": "El encuentro", "nav.day": "Un día", "nav.venue": "El lugar", "nav.tickets": "Entradas", "nav.faq": "Preguntas", "nav.cta": "Inscribirme",
       "hero.eyebrow": "2ª edición · Peloponeso, Grecia", "hero.sub": "donde el festival se encuentra con el retiro",
-      "ven.route": "Cómo llegar", "ven.clip": "A 12′ de esta playa", "sea.eyebrow": "Todos los días · Mar Jónico", "sea.title": "Bajá un cambio.<br><span class=\"it\">Respirá.</span> Opa.", "eb.pre": "El Early Bird de €220 termina en", "eb.days": "días", "wa.t": "¿Dudas? Escribinos por WhatsApp", "nav.gallery": "Galería", "st.n": "2ª", "st.ed": "edición",
+      "ven.route": "Cómo llegar", "ven.clip": "A 12′ de esta playa", "cine.day": "Día · acro junto al mar", "cine.sun": "Atardecer · jams", "cine.night": "Noche · ¡opa!", "co.eyebrow": "Playas y atardeceres", "co.title": "Cada día termina<br>en el <span class=\"it grad\">mar</span>", "co.lead": "Playas de arena para jams largas, calas de rocas con agua cristalina, caminitos de piedra escondidos — y un atardecer distinto cada tarde sobre el Jónico.", "co.sun": "Atardecer", "co.beach": "Playa", "co.cove": "Cala", "co.dusk": "Anochecer", "co.c1": "El sol se hunde en el Jónico", "co.c2": "Playas largas de arena, a 12′", "co.c3": "Rayos dorados sobre las rocas", "co.c4": "Caminos de piedra a calas escondidas", "co.c5": "Un cielo nuevo cada tarde", "co.c6": "El último chapuzón del día", "sea.eyebrow": "Todos los días · Mar Jónico", "sea.title": "Bajá un cambio.<br><span class=\"it\">Respirá.</span> Opa.", "eb.pre": "El Early Bird de €220 termina en", "eb.days": "días", "wa.t": "¿Dudas? Escribinos por WhatsApp", "nav.gallery": "Galería", "st.n": "2ª", "st.ed": "edición",
       "gal.eyebrow": "AcrOpa 2026 · 1ª edición", "gal.title": "Así se<br><span class=\"it grad\">siente</span>",
       "hero.when": "Cuándo", "hero.dates": "6 – 11 de agosto 2027", "hero.where": "Dónde", "hero.place": "Un olivar junto al mar",
       "hero.spots": "Lugares", "hero.limited": "Muy limitados", "hero.cta": "Reservá tu lugar", "hero.cta2": "Mirá la 1ª edición",
@@ -80,7 +80,7 @@
     el: {
       "nav.gathering": "Η συνάντηση", "nav.day": "Μια μέρα", "nav.venue": "Ο χώρος", "nav.tickets": "Εισιτήρια", "nav.faq": "Ερωτήσεις", "nav.cta": "Εγγραφή",
       "hero.eyebrow": "2η διοργάνωση · Πελοπόννησος", "hero.sub": "εκεί που το φεστιβάλ συναντά το retreat",
-      "ven.route": "Πώς θα έρθεις", "ven.clip": "12′ από αυτή την παραλία", "sea.eyebrow": "Κάθε μέρα · Ιόνιο Πέλαγος", "sea.title": "Χαλάρωσε.<br><span class=\"it\">Ανάσανε.</span> Ώπα.", "eb.pre": "Το Early Bird των 220€ λήγει σε", "eb.days": "μέρες", "wa.t": "Απορίες; Γράψε μας στο WhatsApp", "nav.gallery": "Γκαλερί", "st.n": "2η", "st.ed": "διοργάνωση",
+      "ven.route": "Πώς θα έρθεις", "ven.clip": "12′ από αυτή την παραλία", "cine.day": "Μέρα · acro δίπλα στη θάλασσα", "cine.sun": "Ηλιοβασίλεμα · jams", "cine.night": "Νύχτα · ώπα!", "co.eyebrow": "Παραλίες και ηλιοβασιλέματα", "co.title": "Κάθε μέρα τελειώνει<br>στη <span class=\"it grad\">θάλασσα</span>", "co.lead": "Αμμουδιές για μεγάλα jams, βραχώδεις όρμοι με κρυστάλλινα νερά, κρυμμένα πέτρινα μονοπάτια — και ένα διαφορετικό ηλιοβασίλεμα κάθε βράδυ στο Ιόνιο.", "co.sun": "Ηλιοβασίλεμα", "co.beach": "Παραλία", "co.cove": "Όρμος", "co.dusk": "Σούρουπο", "co.c1": "Ο ήλιος βυθίζεται στο Ιόνιο", "co.c2": "Μεγάλες αμμουδιές, 12′ μακριά", "co.c3": "Χρυσές ακτίνες πάνω στα βράχια", "co.c4": "Πέτρινα μονοπάτια σε κρυφούς όρμους", "co.c5": "Ένας νέος ουρανός κάθε βράδυ", "co.c6": "Η τελευταία βουτιά της μέρας", "sea.eyebrow": "Κάθε μέρα · Ιόνιο Πέλαγος", "sea.title": "Χαλάρωσε.<br><span class=\"it\">Ανάσανε.</span> Ώπα.", "eb.pre": "Το Early Bird των 220€ λήγει σε", "eb.days": "μέρες", "wa.t": "Απορίες; Γράψε μας στο WhatsApp", "nav.gallery": "Γκαλερί", "st.n": "2η", "st.ed": "διοργάνωση",
       "gal.eyebrow": "AcrOpa 2026 · 1η διοργάνωση", "gal.title": "Έτσι<br>το <span class=\"it grad\">νιώθεις</span>",
       "hero.when": "Πότε", "hero.dates": "6 – 11 Αυγούστου 2027", "hero.where": "Πού", "hero.place": "Ένας ελαιώνας δίπλα στη θάλασσα",
       "hero.spots": "Θέσεις", "hero.limited": "Πολύ περιορισμένες", "hero.cta": "Κράτησε τη θέση σου", "hero.cta2": "Δες την 1η διοργάνωση",
@@ -393,24 +393,40 @@
   toggles();
 })();
 
-/* Videos: load and play only when on screen; respect reduced motion */
+/* Videos: load and play only when on screen; pause button; respect reduced motion */
 (function(){
-  var vids = document.querySelectorAll("video");
+  var vids = [].slice.call(document.querySelectorAll("video"));
   if (!vids.length) return;
-  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (still) { vids.forEach(function(v){ v.removeAttribute("autoplay"); v.pause(); }); return; }
-  if (!("IntersectionObserver" in window)) {
-    vids.forEach(function(v){ if (v.dataset.src) { v.src = v.dataset.src; } v.play && v.play().catch(function(){}); });
-    return;
+  var btn = document.getElementById("vid-toggle");
+  var LBL = {en:["Pause videos","Play videos"], es:["Pausar videos","Reproducir videos"], el:["Παύση βίντεο","Αναπαραγωγή βίντεο"]};
+  var stopped = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var visible = new Set();
+  function load(v){ if (v.dataset.src && !v.getAttribute("src")) v.src = v.dataset.src; }
+  function play(v){ load(v); var p = v.play(); if (p) p.catch(function(){}); }
+  function label(){
+    if (!btn) return;
+    var l = LBL[document.documentElement.lang] || LBL.en;
+    btn.querySelector(".vt-txt").textContent = stopped ? l[1] : l[0];
+    btn.setAttribute("aria-pressed", stopped ? "true" : "false"); btn.title = stopped ? l[1] : l[0];
+    btn.classList.toggle("off", stopped);
   }
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      var v = e.target;
-      if (e.isIntersecting) {
-        if (v.dataset.src && !v.getAttribute("src")) { v.src = v.dataset.src; }
-        var p = v.play(); if (p) p.catch(function(){});
-      } else { v.pause(); }
-    });
-  }, {rootMargin: "200px 0px"});
-  vids.forEach(function(v){ io.observe(v); });
+  if (stopped) vids.forEach(function(v){ v.removeAttribute("autoplay"); v.pause(); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var v = e.target;
+        if (e.isIntersecting) { visible.add(v); if (!stopped) play(v); }
+        else { visible.delete(v); v.pause(); }
+      });
+    }, {rootMargin: "200px 0px"});
+    vids.forEach(function(v){ io.observe(v); });
+  } else if (!stopped) vids.forEach(play);
+  if (btn) btn.addEventListener("click", function(){
+    stopped = !stopped;
+    if (stopped) vids.forEach(function(v){ v.pause(); });
+    else visible.forEach(play);
+    label();
+  });
+  document.querySelectorAll(".langs button").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(label, 0); }); });
+  label();
 })();
