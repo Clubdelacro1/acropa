@@ -7,7 +7,7 @@
     es: {
       "nav.gathering": "El encuentro", "nav.day": "Un día", "nav.venue": "El lugar", "nav.tickets": "Entradas", "nav.faq": "Preguntas", "nav.cta": "Inscribirme",
       "hero.eyebrow": "2ª edición · Peloponeso, Grecia", "hero.sub": "donde el festival se encuentra con el retiro",
-      "nav.gallery": "Galería", "st.n": "2ª", "st.ed": "edición",
+      "ven.route": "Cómo llegar", "eb.pre": "El Early Bird de €220 termina en", "eb.days": "días", "wa.t": "¿Dudas? Escribinos por WhatsApp", "nav.gallery": "Galería", "st.n": "2ª", "st.ed": "edición",
       "gal.eyebrow": "AcrOpa 2026 · 1ª edición", "gal.title": "Así se<br><span class=\"it grad\">siente</span>",
       "hero.when": "Cuándo", "hero.dates": "6 – 11 de agosto 2027", "hero.where": "Dónde", "hero.place": "Un olivar junto al mar",
       "hero.spots": "Lugares", "hero.limited": "Muy limitados", "hero.cta": "Reservá tu lugar", "hero.cta2": "Mirá la 1ª edición",
@@ -80,7 +80,7 @@
     el: {
       "nav.gathering": "Η συνάντηση", "nav.day": "Μια μέρα", "nav.venue": "Ο χώρος", "nav.tickets": "Εισιτήρια", "nav.faq": "Ερωτήσεις", "nav.cta": "Εγγραφή",
       "hero.eyebrow": "2η διοργάνωση · Πελοπόννησος", "hero.sub": "εκεί που το φεστιβάλ συναντά το retreat",
-      "nav.gallery": "Γκαλερί", "st.n": "2η", "st.ed": "διοργάνωση",
+      "ven.route": "Πώς θα έρθεις", "eb.pre": "Το Early Bird των 220€ λήγει σε", "eb.days": "μέρες", "wa.t": "Απορίες; Γράψε μας στο WhatsApp", "nav.gallery": "Γκαλερί", "st.n": "2η", "st.ed": "διοργάνωση",
       "gal.eyebrow": "AcrOpa 2026 · 1η διοργάνωση", "gal.title": "Έτσι<br>το <span class=\"it grad\">νιώθεις</span>",
       "hero.when": "Πότε", "hero.dates": "6 – 11 Αυγούστου 2027", "hero.where": "Πού", "hero.place": "Ένας ελαιώνας δίπλα στη θάλασσα",
       "hero.spots": "Θέσεις", "hero.limited": "Πολύ περιορισμένες", "hero.cta": "Κράτησε τη θέση σου", "hero.cta2": "Δες την 1η διοργάνωση",
@@ -205,6 +205,82 @@
       document.getElementById("cd-m").textContent = Math.floor(s % 3600 / 60);
     };
     tick(); setInterval(tick, 30000);
+  }
+
+  /* ---------- del día a la noche ---------- */
+  var sun = document.querySelector(".skysun");
+  var tk = document.getElementById("tickets");
+  if (sun && tk) {
+    var STOPS = [[0, [247, 239, 227]], [.45, [246, 231, 211]], [.75, [244, 214, 184]], [1, [236, 190, 156]]];
+    var SUNC = [[0, [242, 184, 106]], [.6, [233, 140, 70]], [1, [200, 80, 50]]];
+    var mix = function (st, t) {
+      for (var i = 1; i < st.length; i++) if (t <= st[i][0]) {
+        var a = st[i - 1], b = st[i], k = (t - a[0]) / (b[0] - a[0]);
+        return "rgb(" + a[1].map(function (v, j) { return Math.round(v + (b[1][j] - v) * k); }).join(",") + ")";
+      }
+      return "rgb(" + st[st.length - 1][1].join(",") + ")";
+    };
+    var sky = function () {
+      var end = Math.max(1, tk.offsetTop - innerHeight * .4);
+      var t = Math.min(1, Math.max(0, scrollY / end));
+      var root = document.documentElement.style;
+      root.setProperty("--sky", mix(STOPS, t));
+      var all = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+      sun.style.setProperty("--sp", all.toFixed(3));
+      sun.style.setProperty("--sunc", mix(SUNC, t));
+      sun.classList.toggle("night", scrollY + innerHeight * .5 > tk.offsetTop);
+      var nv = document.getElementById("nav"); if (nv) nv.classList.toggle("night", scrollY + 80 > tk.offsetTop);
+    };
+    addEventListener("scroll", sky, { passive: true }); addEventListener("resize", sky); sky();
+  }
+
+  /* ---------- cuenta regresiva del Early Bird ---------- */
+  var ebD = document.getElementById("eb-d");
+  if (ebD) {
+    var ebEnd = new Date("2027-06-30T23:59:00+03:00").getTime();
+    var left = Math.ceil((ebEnd - Date.now()) / 86400000);
+    if (left > 0) ebD.textContent = left; else document.getElementById("eb").hidden = true;
+  }
+
+  /* ---------- WhatsApp flotante ---------- */
+  var waB = document.getElementById("wa-btn"), waM = document.getElementById("wa-menu");
+  if (waB) {
+    waB.addEventListener("click", function (e) {
+      e.stopPropagation(); waM.hidden = !waM.hidden; waB.setAttribute("aria-expanded", String(!waM.hidden));
+    });
+    document.addEventListener("click", function (e) { if (!waM.hidden && !waM.contains(e.target)) { waM.hidden = true; waB.setAttribute("aria-expanded", "false"); } });
+  }
+
+  /* ---------- galería en grande ---------- */
+  var lb = document.getElementById("lb");
+  if (lb) {
+    var pics = [].slice.call(document.querySelectorAll(".gallery img")), cur = 0, lastFocus = null;
+    var lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
+    var open = function (i) {
+      cur = (i + pics.length) % pics.length;
+      lbImg.src = pics[cur].currentSrc || pics[cur].src; lbImg.alt = pics[cur].alt; lbCap.textContent = pics[cur].alt;
+      if (lb.hidden) { lastFocus = document.activeElement; lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".lb-x").focus(); }
+    };
+    var close = function () { lb.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+    pics.forEach(function (img, i) {
+      var f = img.parentNode; f.tabIndex = 0; f.setAttribute("role", "button"); f.setAttribute("aria-label", img.alt);
+      f.addEventListener("click", function () { open(i); });
+      f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
+    });
+    lb.querySelector(".lb-x").addEventListener("click", close);
+    lb.querySelector(".lb-prev").addEventListener("click", function () { open(cur - 1); });
+    lb.querySelector(".lb-next").addEventListener("click", function () { open(cur + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") open(cur - 1); else if (e.key === "ArrowRight") open(cur + 1);
+    });
+    var x0 = null;
+    lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) open(cur + (dx < 0 ? 1 : -1));
+    });
   }
 
   /* ---------- inscripción → Google Form de AcrOpa ---------- */
