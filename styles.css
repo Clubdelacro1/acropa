@@ -466,3 +466,7 @@ footer h3 .foot-logo{width:clamp(220px,38vw,480px);height:auto;display:block}
 .ru-end{margin-top:26px;font-family:var(--serif);font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.45;color:var(--ink);border-left:2px solid var(--terra);padding-left:20px}
 @media (max-width:980px){.rustic .wrap{grid-template-columns:1fr}.ru-photo{max-width:520px}}
 @media (max-width:560px){.ru-grid{grid-template-columns:1fr}}
+/* g11 removed (duplicate group photo): rows 6–11 re-laid */
+.g12{grid-area:6/1/8/2}.g13{grid-area:6/2/8/3}.g14{grid-area:6/3/8/4}.g17{grid-area:6/4/8/5}
+.g18{grid-area:9/1/11/2}.g19{grid-area:9/2/11/4}.g20{grid-area:9/4/11/5}
+@media (max-width:980px){.gallery .g22{grid-column:span 2}}
